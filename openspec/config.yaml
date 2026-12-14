@@ -1,0 +1,47 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Product: "Federated Layer Studio", an OSS GIS technical demo built on this Terracotta fork.
+  It mixes Terracotta-served Cloud Optimized GeoTIFFs with free remote WMS/WMTS layers in one
+  catalog, lets users style them and run band-math expressions across sources, and renders
+  everything in a Deck.gl frontend.
+  Constraints:
+  - Keep upstream Terracotta code paths untouched where possible so the fork can keep merging
+    DHI/terracotta. New backend code lives in a separate package (studio/) that wraps the
+    Terracotta Flask app via blueprints, not by editing terracotta/ modules.
+  - Only free, openly licensed data sources with no API key requirement for the default demo.
+    Every remote source records its licence and attribution, shown in the UI.
+  - Python 3.10+ backend; frontend is React + TypeScript + Vite + deck.gl 9.x.
+  - Runs locally with one `docker compose up`; a public hosted deployment is a later concern.
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing

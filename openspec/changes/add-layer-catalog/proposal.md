@@ -1,0 +1,35 @@
+# Proposal
+
+## Why
+
+Terracotta only knows about rasters it has ingested. The studio needs a single catalog where a
+Terracotta COG and a remote WMS/WMTS layer are peers: listed, searched, described and attributed
+the same way, so every later feature (rendering, styling, cross-source compute) can treat
+"a layer" uniformly.
+
+## What Changes
+
+- New `studio/` Python package that wraps the Terracotta Flask app and registers studio blueprints.
+- Catalog store for layer records: id, title, source kind (`terracotta`, `wms`, `wmts`),
+  connection details, bounds, CRS support, time dimension, value range, licence and attribution.
+- Source registration from a WMS/WMTS GetCapabilities URL: parse and import selected layers.
+- Auto-import of every Terracotta dataset as catalog layers.
+- REST endpoints: list/search layers, get one layer, register a source, refresh a source, delete.
+- Seed file with a curated set of free sources (NASA GIBS, EMODnet Bathymetry, Copernicus DEM,
+  ESA WorldCover) loaded on first start.
+
+## Capabilities
+
+### New Capabilities
+- `layer-catalog`: Unified registry of raster layers from Terracotta and OGC (WMS/WMTS) sources,
+  including discovery from capabilities documents, search, metadata and attribution.
+
+### Modified Capabilities
+
+None.
+
+## Impact
+
+- New package `studio/` and its tests; new dependency `OWSLib` for capabilities parsing.
+- New catalog tables in the studio database (separate from Terracotta's metadata store).
+- No changes to existing Terracotta endpoints.
