@@ -62,3 +62,16 @@ restores the same map, and SHALL always show attribution for every visible sourc
 #### Scenario: Open a shared link
 - **WHEN** another person opens a copied studio URL
 - **THEN** they see the same view, layers, styles and expression results, with attributions shown
+
+### Requirement: Basemap customization
+Users SHALL choose a basemap from a list of key-less providers (including light, dark and satellite),
+toggle groups of basemap features (labels, roads, boundaries, buildings), adjust basemap opacity and
+colour theme, or supply a custom MapLibre style URL, and the choice SHALL be part of the shared URL state.
+
+#### Scenario: Hide basemap labels
+- **WHEN** the user turns off basemap labels
+- **THEN** place labels disappear while data layers and the rest of the basemap stay visible
+
+#### Scenario: Custom style URL
+- **WHEN** the user enters a valid MapLibre style URL
+- **THEN** the basemap switches to it, and an invalid URL shows an error and keeps the previous basemap

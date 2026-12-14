@@ -11,7 +11,8 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
 
 **Non-Goals:**
 - Authentication, multi-user editing, mobile-first layout (should still be usable on tablets).
-- 3D terrain in this change; a follow-up can add a TerrainLayer from the DEM.
+- 3D terrain and point clouds; covered by add-lidar-point-clouds.
+- Full timeline playback; covered by add-timeseries-animation (this change ships a basic time slider).
 
 ## Decisions
 
@@ -22,6 +23,8 @@ Backend APIs come from the three preceding changes. Terracotta's legacy preview 
 - **State in one store (Zustand)** serialised to the URL hash (compressed JSON) for sharing.
 - **Expression editor with CodeMirror 6** and a small language mode for the allowed functions.
 - **Swipe** via two Deck.gl views sharing a view state with a draggable clip boundary.
+- **Basemap groups via MapLibre style layer metadata.** Feature groups map to style layer id
+  patterns per provider; colour themes adjust paint properties at runtime.
 - **Served by Flask in production** from the built `dist/`, so compose has one backend container.
 
 ## Risks / Trade-offs

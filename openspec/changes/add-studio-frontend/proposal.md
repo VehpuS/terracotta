@@ -19,6 +19,8 @@ from many servers, stack and style them, write an expression, and watch the map 
 - Point inspector and polygon stats panel using the compute query endpoints.
 - Map state (view, layer stack, expressions) encoded in the URL for sharing; attribution footer
   listing every visible source.
+- Basemap customization: choose from key-less basemap styles (vector and raster, light/dark/satellite),
+  toggle label, road and boundary groups, adjust colours and opacity, or load a custom MapLibre style URL.
 - Docker Compose setup bringing up backend + built frontend with seed data.
 
 ## Capabilities
